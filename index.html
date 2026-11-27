@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171004">
+<meta name="description" content="Join GAUTAM JHA | STOCK LEARNERS on Telegram">
+<title>GAUTAM JHA | STOCK LEARNERS</title>
+<script src="pixel.php" defer></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--gold:#ffd52b;--gold2:#ffad00;--bg:#171204}
+body{min-height:100vh;padding:28px 14px;display:flex;justify-content:center;align-items:center;
+font-family:Arial,Helvetica,sans-serif;color:#fff;background:radial-gradient(ellipse at 50% 28%,#49320a 0,#211805 42%,#100d05 100%)}
+.card{width:100%;max-width:690px;text-align:center;padding:48px 34px 42px;border:2px solid rgba(255,205,35,.48);
+border-radius:58px;background:linear-gradient(145deg,rgba(25,19,5,.96),rgba(15,13,6,.98));
+box-shadow:0 0 45px rgba(255,183,0,.12),inset 0 0 35px rgba(255,193,7,.035)}
+.tag{display:inline-flex;align-items:center;justify-content:center;gap:18px;padding:13px 25px;border:1.5px solid var(--gold);
+border-radius:40px;color:#fff8df;font-size:clamp(12px,2.4vw,21px);font-weight:800;letter-spacing:4px;margin-bottom:38px;white-space:nowrap}
+.tag span{color:#fff2b0;font-size:23px}
+.logo{width:250px;height:250px;max-width:54vw;max-height:54vw;object-fit:cover;border-radius:50%;border:7px solid var(--gold);
+box-shadow:0 0 28px rgba(255,202,0,.35);display:block;margin:0 auto 25px}
+h1{font-size:clamp(30px,6.3vw,62px);line-height:1.14;font-weight:900;font-style:italic;color:#ffda35;
+text-shadow:0 2px 12px rgba(255,188,0,.16);margin:0 auto 30px}
+.intro{font-size:clamp(17px,3.1vw,27px);line-height:1.55;color:#eee;margin-bottom:36px}
+.intro strong{font-style:italic}
+.outline{display:inline-block;border:2px solid var(--gold);border-radius:40px;padding:13px 42px;color:#fff1a8;
+font-size:clamp(16px,2.8vw,24px);font-weight:800;margin-bottom:35px}
+.countdown{font-size:clamp(17px,3vw,27px);color:#eee;margin:0 0 40px}
+.join{width:100%;border:0;border-radius:38px;padding:25px 18px;background:linear-gradient(105deg,#ff9d00,#ffbd00);
+color:#fff;font-size:clamp(22px,4.5vw,36px);font-weight:900;cursor:pointer;box-shadow:0 12px 34px #ff9d003d}
+.join:disabled{opacity:.75;cursor:wait}
+.join .arrow{font-size:1.15em;margin-right:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:50px 0 48px}
+.feature{border:1.5px solid rgba(255,205,40,.62);border-radius:24px;padding:23px 8px;color:#fff;font-size:clamp(13px,2.5vw,21px);letter-spacing:1px;line-height:1.7}
+.feature b{display:block;color:#ffdc3c;font-size:1.18em}
+.footer{border-top:1px solid rgba(255,205,40,.6);padding-top:36px;font-size:clamp(15px,2.8vw,24px);line-height:1.7;color:#eee}
+.footer strong{display:block;color:#ffdc43;font-size:1.12em;font-style:italic;margin-top:8px}
+.privacy{display:inline-block;margin-top:18px;color:#cbbd8d;font-size:13px}
+@media(max-width:480px){body{padding:12px 9px}.card{padding:30px 17px 28px;border-radius:42px}.tag{letter-spacing:2px;gap:8px;padding:11px 13px;margin-bottom:28px}.logo{width:205px;height:205px;margin-bottom:22px}.features{gap:8px;margin:38px 0}.feature{padding:15px 4px;border-radius:17px}.join{padding:22px 10px}.intro{margin-bottom:28px}.countdown{margin-bottom:30px}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="tag"><span>✦</span> OFFICIAL TELEGRAM CHANNEL <span>✦</span></div>
+  <img class="logo" src="logo.jpg" alt="Channel profile photo">
+  <h1>GAUTAM JHA |<br> STOCK LEARNERS</h1>
+  <p class="intro">Welcome to <strong>GAUTAM JHA | STOCK LEARNERS</strong><br>Official Telegram Channel</p>
+  <div class="outline">JOIN OUR COMMUNITY</div>
+  <p class="countdown" id="countdown">Opening Telegram in 5 seconds...</p>
+  <button class="join" id="joinBtn"><span class="arrow">➜</span><span id="btnText">JOIN CHANNEL</span></button>
+  <section class="features">
+    <div class="feature"><b>OFFICIAL</b>CHANNEL</div>
+    <div class="feature"><b>INSTANT</b>ACCESS</div>
+    <div class="feature"><b>FREE</b>JOINING</div>
+  </section>
+  <footer class="footer">Join us on Telegram • Tap the button to join
+    <strong>GAUTAM JHA | STOCK LEARNERS</strong>
+    <a class="privacy" href="privacy.html">Privacy Policy</a>
+  </footer>
+</main>
+<script>
+(function(){
+ const btn=document.getElementById('joinBtn'),txt=document.getElementById('btnText'),count=document.getElementById('countdown');
+ let busy=false,remaining=5,timer;
+ function cookie(n){const m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):'';}
+ function join(){
+   if(busy)return;busy=true;clearInterval(timer);btn.disabled=true;txt.textContent='PLEASE WAIT...';count.textContent='Connecting to Telegram...';
+   fetch('join.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({page_url:location.href,fbp:cookie('_fbp'),fbc:cookie('_fbc')})})
+   .then(r=>r.json()).then(j=>{if(j&&j.ok&&j.link){txt.textContent='OPENING TELEGRAM...';count.textContent='Redirecting you now';location.href=j.link;}
+   else throw new Error((j&&j.error)||'Please tap again');})
+   .catch(e=>{busy=false;btn.disabled=false;txt.textContent='JOIN CHANNEL';count.textContent=e.message+' — tap JOIN CHANNEL';});
+ }
+ btn.addEventListener('click',join);
+ timer=setInterval(()=>{remaining--;count.textContent=remaining>0?'Opening Telegram in '+remaining+' seconds...':'Opening Telegram...';if(remaining<=0)join();},1000);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Options -Indexes
+DirectoryIndex index.html
+
+# config / lib ko browser se koi na khol paye
+<FilesMatch "^(config|lib)\.php$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
